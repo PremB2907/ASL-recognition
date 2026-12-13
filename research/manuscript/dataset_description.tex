@@ -1,0 +1,12 @@
+\section{Dataset and Collection Protocol}
+\subsection{Legacy Dataset Forensic Audit}
+The legacy \texttt{Data/} repository contains $2{,}849$ readable $300\times 300$ JPEG images across 26 classes (min $88$, max $192$, mean $109.58$, imbalance ratio $2.18\times$), collected by Prem Sudesh Baraskar and Manthan Anil Warandekar without per-image participant identifiers. Forensic auditing revealed:
+\begin{enumerate}
+    \item \textbf{Baked-in Overlays:} \texttt{datacollection.py} drew MediaPipe skeletons and bounding boxes onto training images, whereas \texttt{app.py} infers on clean crops.
+    \item \textbf{Temporal Burst Correlation:} Median within-class capture interval is $0.0798$~s ($97.98\% \le 1.0$~s), creating $44{,}632$ near-duplicate pairs.
+    \item \textbf{Landmark Re-Detection Failure:} MediaPipe \texttt{HandLandmarker} succeeds on only $14/2{,}849$ ($0.49\%$) legacy crops.
+\end{enumerate}
+
+\subsection{New Research-Grade Collection Protocol (Pending)}
+To enable signer-independent (Protocol C) and multimodal evaluation, we implemented \texttt{dataset/collect\_static.py}, \texttt{collect\_dynamic.py}, and \texttt{collect\_sequences.py} targeting 15--20 consented participants (proposed target, \texttt{PENDING HUMAN DATA COLLECTION}) across controlled lighting, background, orientation, and distance conditions.
+

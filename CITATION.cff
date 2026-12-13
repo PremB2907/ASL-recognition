@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software or research framework, please cite it as below."
+title: "ASL-Fusion: Reliability-Gated Spatial and Landmark Feature Fusion with Motion-Aware Temporal Decoding for Real-Time American Sign Language Fingerspelling"
+authors:
+  - family-names: "Baraskar"
+    given-names: "Prem Sudesh"
+  - family-names: "Warandekar"
+    given-names: "Manthan Anil"
+repository-code: "https://github.com/PremB2907/ASL-recognition"
+license: "MIT"
+keywords:
+  - American Sign Language
+  - Fingerspelling
+  - Multimodal Fusion
+  - Hand Landmarks
+  - Reproducibility
+

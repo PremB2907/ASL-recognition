@@ -1,0 +1,9 @@
+\section{Limitations}
+\begin{enumerate}
+    \item \textbf{Small Original Participant Pool:} Legacy data was collected by two authors without per-image participant IDs, precluding signer-independent claims.
+    \item \textbf{Legacy Temporal Correlation and Overlays:} Burst capture ($79.8$~ms median interval) and baked-in MediaPipe overlays introduce leakage and distribution shift in \texttt{Data/}.
+    \item \textbf{Historical Pangram Discrepancy:} Independent audit of the 20 historical pangram trials (700 characters) yields $5.43\%$ micro-CER ($94.57\%$ character accuracy; $20.0\%$ exact trial match), contradicting the unverified $96.08\%$ historical claim.
+    \item \textbf{Static J/Z Limitation:} Legacy \texttt{Data/J} and \texttt{Data/Z} contain static poses only; dynamic J/Z recognition remains \texttt{PENDING} new sequence recordings.
+    \item \textbf{Scope Boundary:} This work addresses isolated and fingerspelled ASL letters, not continuous grammatical sign language translation.
+\end{enumerate}
+

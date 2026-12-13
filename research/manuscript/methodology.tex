@@ -1,0 +1,20 @@
+\section{Proposed Methodology: ASL-Fusion}
+We formulate static and motion-aware ASL fingerspelling as a modular visual--geometric pipeline (\texttt{ASL-Fusion}). Given an input RGB frame, MediaPipe Tasks \texttt{HandLandmarker} extracts 21 hand keypoints $\mathbf{L} \in \mathbb{R}^{21 \times 3}$ and a bounding box.
+
+\subsection{Adaptive ROI Extraction}
+Unlike fixed-padding cropping, our adaptive ROI module (\texttt{core/adaptive\_roi.py}) scales padding proportionally to hand size ($0.18 \cdot \max(w, h)$, clamped to $[12, 80]$ px), enforces boundary-safe clipping, estimates hand visibility, and rejects severely clipped crops. This performs spatial cropping and canvas padding only and does not claim semantic background removal.
+
+\subsection{Orientation-Preserving Geometric Encoder}
+From $\mathbf{L}$, we extract a $154$-dimensional vector (\texttt{core/landmark\_features.py}) comprising wrist-relative, palm-scale-normalized coordinates ($63$), bone unit direction vectors ($60$), joint angle cosines ($15$), fingertip-to-wrist distances ($5$), pairwise inter-fingertip distances ($10$), and handedness ($1$), preserving 3D orientation required to distinguish signs such as M/N/W/P/Q.
+
+\subsection{Reliability-Gated Multimodal Fusion}
+Visual embeddings $\mathbf{z}_v \in \mathbb{R}^{128}$ and geometric embeddings $\mathbf{z}_g \in \mathbb{R}^{128}$ are fused via a quality-conditioned gate (\texttt{models/adaptive\_fusion.py}):
+\[
+\mathbf{g} = \sigma\big(W [\mathbf{z}_v; \mathbf{z}_g; \mathbf{q}] + \mathbf{b}\big), \qquad
+\mathbf{z}_{\text{fused}} = \mathbf{g} \odot \mathbf{z}_v + (1 - \mathbf{g}) \odot \mathbf{z}_g,
+\]
+where $\mathbf{q} \in [0,1]^7$ captures observable quality indicators (Laplacian sharpness, brightness, contrast, hand visibility, landmark availability, temporal stability, and out-of-frame ratio).
+
+\subsection{Unified Adaptive Temporal Decoder and Scope Separation}
+Static recognition is restricted to the 24 static ASL letters (Mode A). Dynamic J/Z recognition (Mode B) uses a timestamp-aware GRU motion encoder (\texttt{models/motion\_encoder.py}) and remains disabled until validated dynamic sequences are collected. Predictions pass through a shared state machine (\texttt{IDLE}, \texttt{CANDIDATE}, \texttt{CONFIRMING}, \texttt{COMMITTED}, \texttt{RELEASE}, \texttt{TRANSITION}) using monotonic timestamps (\texttt{core/temporal\_decoder.py}).
+

@@ -1,0 +1,9 @@
+\section{Experimental Protocol}
+We define three strictly separated evaluation protocols (\texttt{dataset/generate\_splits.py}):
+\begin{itemize}
+    \item \textbf{Protocol A (Legacy Image-Level Split):} Reproduces naive image-level splitting solely for historical baseline comparison; explicitly labelled leakage-prone ($18{,}145$ same-class near-duplicates cross splits).
+    \item \textbf{Protocol B (Capture-Group Split):} Groups temporally adjacent frames ($\le 1.0$~s) and near-duplicate connected components so no capture group crosses splits. On \texttt{Data/}, 18/26 classes have $<3$ groups, demonstrating why new multi-session recordings are required.
+    \item \textbf{Protocol C (Signer-Independent Split):} Participant-disjoint train/validation/test split; \texttt{BLOCKED} on legacy data and ready for new participant-labelled recordings.
+\end{itemize}
+Validation preprocessing is strictly deterministic (no augmentation), and temperature scaling is fitted on validation data only.
+

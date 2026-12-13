@@ -1,0 +1,57 @@
+{
+  "benchmark": "end_to_end_pipeline",
+  "iterations": 50,
+  "hand_detected_frames": 0,
+  "stages": {
+    "jpeg_decode_ms": {
+      "iterations": 50,
+      "mean_ms": 0.764,
+      "median_ms": 0.756,
+      "p90_ms": 0.873,
+      "p95_ms": 0.903,
+      "p99_ms": 0.954,
+      "std_ms": 0.074,
+      "sustained_fps": 1309.41
+    },
+    "hand_detect_ms": {
+      "iterations": 50,
+      "mean_ms": 37.736,
+      "median_ms": 37.95,
+      "p90_ms": 40.358,
+      "p95_ms": 40.88,
+      "p99_ms": 43.07,
+      "std_ms": 2.545,
+      "sustained_fps": 26.5
+    },
+    "total_pipeline_ms": {
+      "iterations": 50,
+      "mean_ms": 37.754,
+      "median_ms": 37.967,
+      "p90_ms": 40.377,
+      "p95_ms": 40.9,
+      "p99_ms": 43.088,
+      "std_ms": 2.545,
+      "sustained_fps": 26.49
+    },
+    "json_serialize_ms": {
+      "iterations": 50,
+      "mean_ms": 0.035,
+      "median_ms": 0.034,
+      "p90_ms": 0.041,
+      "p95_ms": 0.042,
+      "p99_ms": 0.043,
+      "std_ms": 0.004,
+      "sustained_fps": 28476.43
+    },
+    "end_to_end_ms": {
+      "iterations": 50,
+      "mean_ms": 38.574,
+      "median_ms": 38.777,
+      "p90_ms": 41.24,
+      "p95_ms": 41.764,
+      "p99_ms": 43.977,
+      "std_ms": 2.574,
+      "sustained_fps": 25.92
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "device": "CPU_ONLY",
+  "model_path": "sign_model.h5",
+  "model_size_mb": 12.849,
+  "batch_size": 1,
+  "img_size": 300,
+  "python_version": "3.14.4",
+  "tf_version": "2.22.0-rc0",
+  "gpus_visible": 0,
+  "metrics": {
+    "iterations": 15,
+    "mean_ms": 2926.968,
+    "median_ms": 2922.237,
+    "p90_ms": 3009.677,
+    "p95_ms": 3057.525,
+    "p99_ms": 3120.631,
+    "std_ms": 84.713,
+    "sustained_fps": 0.34
+  }
+}

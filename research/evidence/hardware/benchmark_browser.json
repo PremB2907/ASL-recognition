@@ -1,0 +1,14 @@
+{
+  "benchmark": "flask_process_frame_roundtrip",
+  "note": "Measures Flask test_client round-trip including base64 decode, MediaPipe detection, and JSON response.",
+  "metrics": {
+    "iterations": 30,
+    "mean_ms": 22.306,
+    "median_ms": 22.288,
+    "p90_ms": 25.001,
+    "p95_ms": 25.15,
+    "p99_ms": 26.456,
+    "std_ms": 2.101,
+    "sustained_fps": 44.83
+  }
+}

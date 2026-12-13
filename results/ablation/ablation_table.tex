@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\caption{Ablation Study Status and Results (A0--A11)}
+\begin{tabular}{llccc}
+\hline
+ID & Configuration & Status & Top-1 Acc & Macro-F1 \\
+\hline
+A0 & Original Historical Model (sign\_model.h5, legacy [0,1]) & COMPLETE\_ON\_LEGACY\_PROTOCOL\_A & 96.73\% & 96.53\% \\
+A1 & Full-Frame Visual Classifier & BLOCKED\_NO\_FULL\_FRAMES & BLOCKED\_NO\_FULL\_FRAMES & -- \\
+A2 & Fixed-Padding ROI Visual Classifier (MobileNetV2 ImageNet, 24-class) & COMPLETE\_ON\_LEGACY\_PROTOCOL\_A & 94.99\% & 94.68\% \\
+A3 & Adaptive ROI Visual Classifier & BLOCKED\_NO\_FULL\_FRAMES & BLOCKED\_NO\_FULL\_FRAMES & -- \\
+A4 & Geometry-Only Classifier (21 Landmarks MLP) & BLOCKED\_NO\_CLEAN\_LANDMARKS & BLOCKED\_NO\_CLEAN\_LANDMARKS & -- \\
+A5 & Simple Visual-Geometric Concatenation & BLOCKED\_NO\_CLEAN\_LANDMARKS & BLOCKED\_NO\_CLEAN\_LANDMARKS & -- \\
+A6 & Fixed-Weight Fusion (alpha=0.5) & BLOCKED\_NO\_CLEAN\_LANDMARKS & BLOCKED\_NO\_CLEAN\_LANDMARKS & -- \\
+A7 & Learned Gating Without Quality Features & BLOCKED\_NO\_CLEAN\_LANDMARKS & BLOCKED\_NO\_CLEAN\_LANDMARKS & -- \\
+A8 & Reliability-Gated Fusion (with quality features q) & BLOCKED\_NO\_CLEAN\_LANDMARKS & BLOCKED\_NO\_CLEAN\_LANDMARKS & -- \\
+A9 & Reliability-Gated Fusion + Fixed Temporal Filtering & PENDING\_SEQUENCES & PENDING\_SEQUENCES & -- \\
+A10 & Reliability-Gated Fusion + Adaptive Temporal Decoding & PENDING\_SEQUENCES & PENDING\_SEQUENCES & -- \\
+A11 & Complete System + Trained Motion Recognition (J/Z) & PENDING\_DYNAMIC\_RECORDINGS & PENDING\_DYNAMIC\_RECORDINGS & -- \\
+\hline
+\end{tabular}
+\end{table}

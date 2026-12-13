@@ -1,0 +1,11 @@
+experiment_name: legacy_baseline_eval
+protocol: protocol_a_legacy_random
+model_path: sign_model.h5
+labels_path: labels.json
+backbone: mobilenet_v2_legacy
+preprocessing: legacy_01
+img_size: 300
+num_classes: 26
+seeds: [42]
+notes: "Reproduces legacy sign_model.h5 evaluation under Protocol A (leakage-prone) for historical baseline comparison only."
+

@@ -1,0 +1,18 @@
+experiment_name: static_visual_baselines
+protocol: protocol_a_legacy_random
+backbones:
+  - mobilenet_v2_legacy
+  - mobilenet_v2
+  - mobilenet_v3_small
+  - efficientnet_v2_b0
+  - custom_cnn
+img_size: 224
+batch_size: 32
+base_epochs: 6
+finetune_epochs: 10
+base_lr: 0.001
+finetune_lr: 0.0001
+seeds: [42, 123, 2026]
+deterministic_val_preprocessing: true
+notes: "Controlled comparison of visual backbones on identical splits. Validation/test never apply training augmentation."
+

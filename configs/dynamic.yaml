@@ -1,0 +1,10 @@
+experiment_name: dynamic_jz_motion
+model_type: gru
+seq_len: 32
+feature_dim: 173
+classes: [J, Z, STATIC_DISTRACTOR, NON_TARGET_MOTION, NO_HAND]
+batch_size: 16
+epochs: 30
+seeds: [42, 123, 2026]
+notes: "Requires dynamic J/Z and distractor landmark sequences recorded via dataset/collect_dynamic.py."
+

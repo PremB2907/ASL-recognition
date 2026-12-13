@@ -1,0 +1,13 @@
+experiment_name: asl_fusion
+protocol: protocol_c_signer_independent
+backbone: mobilenet_v2
+fusion_mode: reliability_gate
+embedding_dim: 128
+modality_dropout: 0.15
+img_size: 224
+batch_size: 32
+epochs: 20
+seeds: [42, 123, 2026]
+requires_clean_landmarks: true
+notes: "Requires clean raw-frame + 21-landmark recordings (blocked on legacy Data/ due to 0.49% landmark re-detection rate and baked-in overlays)."
+

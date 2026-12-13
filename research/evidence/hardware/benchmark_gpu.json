@@ -1,0 +1,26 @@
+{
+  "device": "GPU",
+  "gpu_names": [
+    "/physical_device:GPU:0"
+  ],
+  "model_path": "sign_model.h5",
+  "model_size_mb": 12.849,
+  "batch_size": 1,
+  "img_size": 300,
+  "python_version": "3.14.4",
+  "tf_version": "2.22.0-rc0",
+  "vram_mb": {
+    "current": 11.63,
+    "peak": 67.99
+  },
+  "metrics": {
+    "iterations": 100,
+    "mean_ms": 9.33,
+    "median_ms": 9.089,
+    "p90_ms": 9.829,
+    "p95_ms": 10.516,
+    "p99_ms": 14.604,
+    "std_ms": 0.972,
+    "sustained_fps": 107.18
+  }
+}

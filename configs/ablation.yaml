@@ -1,0 +1,44 @@
+experiment_name: ablation_suite
+seeds: [42]
+img_size: 224
+batch_size: 32
+base_epochs: 5
+finetune_epochs: 8
+experiments:
+  - id: A0
+    name: "Original Historical Baseline (sign_model.h5)"
+    status_on_legacy: READY
+  - id: A1
+    name: "Full-Frame Visual Classifier"
+    status_on_legacy: BLOCKED_NO_FULL_FRAMES
+  - id: A2
+    name: "Fixed-Padding ROI Visual Classifier (MobileNetV2 ImageNet)"
+    status_on_legacy: READY
+  - id: A3
+    name: "Adaptive ROI Visual Classifier"
+    status_on_legacy: BLOCKED_NO_FULL_FRAMES
+  - id: A4
+    name: "Geometry-Only Classifier (21 Landmarks MLP)"
+    status_on_legacy: BLOCKED_NO_CLEAN_LANDMARKS
+  - id: A5
+    name: "Simple Visual-Geometric Concatenation"
+    status_on_legacy: BLOCKED_NO_CLEAN_LANDMARKS
+  - id: A6
+    name: "Fixed-Weight Fusion (alpha=0.5)"
+    status_on_legacy: BLOCKED_NO_CLEAN_LANDMARKS
+  - id: A7
+    name: "Learned Gating Without Quality Features"
+    status_on_legacy: BLOCKED_NO_CLEAN_LANDMARKS
+  - id: A8
+    name: "Reliability-Gated Fusion (with quality features q)"
+    status_on_legacy: BLOCKED_NO_CLEAN_LANDMARKS
+  - id: A9
+    name: "Reliability-Gated Fusion + Fixed Temporal Filtering"
+    status_on_legacy: PENDING_SEQUENCES
+  - id: A10
+    name: "Reliability-Gated Fusion + Adaptive Temporal Decoding"
+    status_on_legacy: PENDING_SEQUENCES
+  - id: A11
+    name: "Complete System + Trained Motion Recognition (J/Z)"
+    status_on_legacy: PENDING_DYNAMIC_RECORDINGS
+

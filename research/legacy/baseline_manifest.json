@@ -1,0 +1,37 @@
+{
+  "repository": "https://github.com/PremB2907/ASL-recognition",
+  "baseline_commit_sha": "4cbaa7521c81c5120886a1968297944e7aa90b82",
+  "baseline_tag": "legacy-baseline",
+  "branch": "main",
+  "preserved_at": "2026-12-13T14:18:00+05:30",
+  "original_participants": [
+    "Prem Sudesh Baraskar",
+    "Manthan Anil Warandekar"
+  ],
+  "participant_attribution_note": "Per-image participant identifiers are not present in the legacy Data/ directory.",
+  "legacy_model": {
+    "path": "sign_model.h5",
+    "sha256": "7703266a2f6ac3d24b450938b0a3a5b9165deb85cb94469e4da98a8bc111e35d"
+  },
+  "legacy_landmarker": {
+    "path": "hand_landmarker.task",
+    "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1"
+  },
+  "legacy_labels": {
+    "path": "labels.json",
+    "sha256": "dff109cd6b144041a70fa50568ea2e37dcd9a600b7262465388b1b79157fffd5"
+  },
+  "pangram_evidence_pdfs": {
+    "device_a_original": {
+      "source": "/home/prem/Downloads/IJIT JOURNAL PAPER -1.pdf",
+      "destination": "research/evidence/pangram/device_a_original.pdf",
+      "sha256": "395cfab4eee3df30dd275f783e5fc3e549743998883a1029b27e5c75536c7c99"
+    },
+    "device_b_original": {
+      "source": "/home/prem/Downloads/IJIT JOURNAL PAPER .pdf",
+      "destination": "research/evidence/pangram/device_b_original.pdf",
+      "sha256": "cb468aaf40f1cbbd2c0f409d371056378e919dd452312be617960900c46c0bf6"
+    }
+  }
+}
+

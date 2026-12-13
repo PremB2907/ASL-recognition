@@ -1,0 +1,76 @@
+{
+  "audit_scope": "20 historical pangram trials (10 per PDF), 700 reference characters",
+  "historical_claimed_combined_accuracy_pct": 96.08,
+  "historical_claim_status": "UNVERIFIED_HISTORICAL_CLAIM_DISCREPANCY_FOUND",
+  "devices": {
+    "device_a": {
+      "trials": 10,
+      "exact_sequence_matches": 2,
+      "exact_sequence_match_rate": 0.2,
+      "reference_chars": 350,
+      "substitutions": 15,
+      "insertions": 1,
+      "deletions": 0,
+      "edit_distance": 16,
+      "cer": 0.045714,
+      "char_accuracy_1_minus_cer": 0.954286
+    },
+    "device_b": {
+      "trials": 10,
+      "exact_sequence_matches": 2,
+      "exact_sequence_match_rate": 0.2,
+      "reference_chars": 350,
+      "substitutions": 22,
+      "insertions": 0,
+      "deletions": 0,
+      "edit_distance": 22,
+      "cer": 0.062857,
+      "char_accuracy_1_minus_cer": 0.937143
+    }
+  },
+  "combined": {
+    "trials": 20,
+    "exact_sequence_matches": 4,
+    "exact_sequence_match_rate": 0.2,
+    "reference_chars": 700,
+    "substitutions": 37,
+    "insertions": 1,
+    "deletions": 0,
+    "total_edit_distance": 38,
+    "micro_cer": 0.054286,
+    "char_accuracy_1_minus_cer": 0.945714,
+    "macro_recall": 0.943109,
+    "macro_precision": 0.940371,
+    "macro_f1": 0.93938
+  },
+  "confusion_counts": {
+    "T->A": 6,
+    "N->T": 3,
+    "J->Y": 3,
+    "R->B": 3,
+    "U->K": 2,
+    "I->J": 2,
+    "K->R": 2,
+    "M->N": 2,
+    "Z->X": 1,
+    "J->K": 1,
+    "<INS>->V": 1,
+    "O->V": 1,
+    "W->O": 1,
+    "E->A": 1,
+    "D->K": 1,
+    "Z->M": 1,
+    "D->F": 1,
+    "G->P": 1,
+    "Q->P": 1,
+    "R->U": 1,
+    "K->V": 1,
+    "N->Q": 1,
+    "I->A": 1
+  },
+  "discrepancy_notes": [
+    "device_b_original.pdf prose claims 7 errors (98.0% accuracy), whereas direct inspection of its 10 trial screenshots reveals 22 substitutions (6.29% CER, 93.71% character accuracy).",
+    "device_a_original.pdf screenshot TEST 10 contains an edit distance of 3 in THEQUICKBRVVON vs THEQUICKBROWN (plus 2 edits in the other segments), yielding 15 substitutions + 1 insertion = 16 edits across 350 reference characters (4.57% CER, 95.43% 1-CER).",
+    "PDF summary tables conflate false positives with false negatives (e.g., penalizing 'A' when 'T' was misclassified as 'A' in THE->AHE) and miscount multi-occurrence denominators (e.g., R has 20 occurrences across 10 trials, not 10)."
+  ]
+}

@@ -5,13 +5,20 @@ env/
 __pycache__/
 *.py[cod]
 *$py.class
+.pytest_cache/
 
-# Model weights & evaluation outputs
+# Model weights & large checkpoints
 *.h5
 *.keras
 *.tflite
 labels.json
-confusion_matrix.png
+checkpoints/
+results/runs/
+
+# Private / raw human participant data (never commit)
+research_data/
+*.mp4
+*.avi
 
 # IDE & OS files
 .vscode/

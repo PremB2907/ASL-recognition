@@ -8,7 +8,7 @@
 ## 2. Structural & Quality Summary
 - **Total Files / Readable Images:** 2,849 / 2,849 (0 corrupted, 0 unreadable)
 - **Classes:** 26 (`A`–`Z`)
-- **Class Counts:** min = 88 (`C`, `X`), max = 192 (`N`), mean = 109.58, std = 25.10, imbalance ratio = 2.18×
+- **Class Counts:** min = 88 (`D`), max = 192 (`C`), mean = 109.58, std = 25.10, imbalance ratio = 2.18×
 - **Format & Dimensions:** 100% JPEG, `300x300`, 3-channel RGB/BGR
 - **Image Intensity & Quality:**
   - Mean brightness: 179.36 (std 26.28)

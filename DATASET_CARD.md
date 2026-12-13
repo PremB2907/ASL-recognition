@@ -2,7 +2,7 @@
 
 ## 1. Legacy Dataset (`Data/`) Summary
 - **Total Images:** 2,849 readable `300x300` 3-channel JPEG images across 26 classes (`A`–`Z`).
-- **Class Balance:** Min 88 (`C`, `X`), Max 192 (`N`), Mean 109.58, Std 25.10 (Imbalance Ratio: 2.18×).
+- **Class Balance:** Min 88 (`D`), Max 192 (`C`), Mean 109.58, Std 25.10 (Imbalance Ratio: 2.18×).
 - **Original Collectors:** Prem Sudesh Baraskar, Manthan Anil Warandekar.
 - **Per-Image Participant IDs:** Unavailable (`UNAVAILABLE_LEGACY`).
 

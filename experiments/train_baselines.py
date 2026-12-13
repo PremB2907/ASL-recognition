@@ -48,7 +48,12 @@ def run_single(
     split_csv = split_csv.resolve()
     exp_name = f"{'smoke_' if smoke_test else ''}baseline_{backbone}"
     exp_id, run_dir = create_run_dir(exp_name, seed)
-    ckpt_path = ROOT / "checkpoints" / f"{exp_id}.keras"
+    if smoke_test:
+        run_dir = ROOT / "results" / "smoke_runs" / exp_id
+        run_dir.mkdir(parents=True, exist_ok=True)
+        ckpt_path = ROOT / "checkpoints" / "smoke" / f"{exp_id}.keras"
+    else:
+        ckpt_path = ROOT / "checkpoints" / f"{exp_id}.keras"
     ckpt_path.parent.mkdir(parents=True, exist_ok=True)
 
     data = load_split_arrays(split_csv, classes=classes, img_size=img_size)

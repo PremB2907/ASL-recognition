@@ -60,15 +60,16 @@ def eval_legacy_a0(split_csv: Path, classes_26: list, img_size: int = 300) -> di
     metrics = evaluate_predictions(test_probs, y_te, classes_26, temperature=temp)
     return {
         "id": "A0",
-        "name": "Original Historical Model (sign_model.h5, legacy [0,1])",
-        "status": "COMPLETE_ON_LEGACY_PROTOCOL_A",
+        "name": "Original Historical Model (sign_model.h5, legacy [0,1], 26-class)",
+        "status": "POTENTIALLY_CONTAMINATED_UNKNOWN_TRAINING_SPLIT",
+        "num_classes": 26,
         "params": int(model.count_params()),
         "top1_accuracy": metrics["top1_accuracy"],
         "balanced_accuracy": metrics["balanced_accuracy"],
         "macro_f1": metrics["macro_f1"],
         "ece_calibrated": metrics["ece_calibrated"],
         "batch_infer_ms_per_sample": round(per_sample_ms, 3),
-        "notes": "Evaluated on Protocol A (leakage-prone) legacy 26-class test split.",
+        "notes": "Evaluated on Protocol A (26-class). Training split provenance of sign_model.h5 is unknown (may overlap test set). Not directly comparable to 24-class A2.",
     }
 
 
@@ -120,14 +121,15 @@ def main():
     rows.append({
         "id": "A2",
         "name": "Fixed-Padding ROI Visual Classifier (MobileNetV2 ImageNet, 24-class)",
-        "status": "SMOKE_TEST" if args.smoke_test else "COMPLETE_ON_LEGACY_PROTOCOL_A",
+        "status": "SMOKE_TEST" if args.smoke_test else "COMPLETE_ON_LEGACY_PROTOCOL_A_24CLASS",
+        "num_classes": 24,
         "params": a2_res["complexity"]["total_params"],
         "top1_accuracy": a2_res["test_metrics"]["top1_accuracy"],
         "balanced_accuracy": a2_res["test_metrics"]["balanced_accuracy"],
         "macro_f1": a2_res["test_metrics"]["macro_f1"],
         "ece_calibrated": a2_res["test_metrics"]["ece_calibrated"],
         "batch_infer_ms_per_sample": None,
-        "notes": f"Experiment ID: {a2_res['experiment_id']}.",
+        "notes": f"Experiment ID: {a2_res['experiment_id']}. 24 static classes only; not directly comparable to 26-class A0.",
     })
 
     blocked_specs = [

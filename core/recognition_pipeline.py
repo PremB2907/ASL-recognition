@@ -56,6 +56,14 @@ class SharedModelRunner:
         model_file = Path(cfg.model_path)
         if not model_file.exists():
             raise FileNotFoundError(f"Model not found: {model_file}")
+        # Prevent accidental loading of smoke-test checkpoints in production/publication
+        if "smoke" in model_file.parts or model_file.name.startswith("smoke_"):
+            raise ValueError(f"Refusing to load smoke-test checkpoint as production/publication model: {model_file}")
+        meta_file = model_file.with_suffix(".meta.json")
+        if meta_file.exists():
+            with open(meta_file, "r", encoding="utf-8") as mf:
+                if json.load(mf).get("smoke_test", False):
+                    raise ValueError(f"Refusing to load smoke-test checkpoint (flagged in {meta_file}): {model_file}")
         self.model = tf.keras.models.load_model(str(model_file), compile=False)
         self.is_fusion_model = isinstance(self.model.inputs, list) and len(self.model.inputs) == 3
 

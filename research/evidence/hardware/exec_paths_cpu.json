@@ -1,0 +1,48 @@
+{
+  "device_mode": "cpu",
+  "gpus_visible": 0,
+  "warmup": 5,
+  "iters": 100,
+  "paths": {
+    "model_predict": {
+      "iterations": 100,
+      "mean_ms": 2195.08,
+      "median_ms": 2115.534,
+      "p90_ms": 2442.823,
+      "p95_ms": 2470.179,
+      "p99_ms": 2628.453,
+      "std_ms": 333.327,
+      "sustained_fps": 0.46
+    },
+    "direct_call": {
+      "iterations": 100,
+      "mean_ms": 2105.412,
+      "median_ms": 2101.724,
+      "p90_ms": 2139.38,
+      "p95_ms": 2149.403,
+      "p99_ms": 2178.623,
+      "std_ms": 27.709,
+      "sustained_fps": 0.47
+    },
+    "tf_function": {
+      "iterations": 100,
+      "mean_ms": 2078.008,
+      "median_ms": 2039.369,
+      "p90_ms": 2236.032,
+      "p95_ms": 2318.25,
+      "p99_ms": 2367.109,
+      "std_ms": 102.281,
+      "sustained_fps": 0.48
+    },
+    "tflite_cpu_xnnpack": {
+      "iterations": 100,
+      "mean_ms": 11.298,
+      "median_ms": 11.195,
+      "p90_ms": 11.838,
+      "p95_ms": 11.941,
+      "p99_ms": 12.233,
+      "std_ms": 0.379,
+      "sustained_fps": 88.51
+    }
+  }
+}

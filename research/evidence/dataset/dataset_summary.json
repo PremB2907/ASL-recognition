@@ -1,0 +1,64 @@
+{
+  "data_dir": "Data",
+  "num_classes": 26,
+  "classes": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y",
+    "Z"
+  ],
+  "total_files": 2849,
+  "total_readable_images": 2849,
+  "corrupted_files_count": 0,
+  "unreadable_files_count": 0,
+  "corrupted_files": [],
+  "unreadable_files": [],
+  "formats": {
+    "JPEG": 2849
+  },
+  "dimensions": {
+    "300x300": 2849
+  },
+  "channels": {
+    "3": 2849
+  },
+  "class_count_min": 88,
+  "class_count_max": 192,
+  "class_count_mean": 109.58,
+  "class_count_std": 25.1,
+  "imbalance_ratio_max_min": 2.1818,
+  "timestamps_parsed_count": 2849,
+  "brightness_mean": 179.36,
+  "brightness_std": 26.28,
+  "contrast_mean": 64.61,
+  "blur_laplacian_median": 789.82,
+  "white_canvas_ratio_mean": 0.3674,
+  "participants_known": [
+    "Prem Sudesh Baraskar",
+    "Manthan Anil Warandekar"
+  ],
+  "per_image_participant_ids_available": false,
+  "dynamic_jz_recordings_available": false
+}

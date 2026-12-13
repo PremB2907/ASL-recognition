@@ -1,0 +1,219 @@
+{
+  "seed": 42,
+  "protocol_a": {
+    "protocol": "protocol_a_legacy_random",
+    "leakage_warning": "LEAKAGE-PRONE: Image-level split ignores temporal burst correlation and near-duplicate groups.",
+    "seed": 42,
+    "split_counts": {
+      "train": 1994,
+      "test": 428,
+      "val": 427
+    },
+    "feasible_all_classes_in_all_splits": true
+  },
+  "protocol_b": {
+    "protocol": "protocol_b_capture_group",
+    "seed": 42,
+    "total_images": 2849,
+    "total_capture_groups": 66,
+    "split_counts": {
+      "train": 2105,
+      "test": 606,
+      "val": 138
+    },
+    "coverage_by_split": {
+      "train": {
+        "num_images": 2105,
+        "num_groups": 39,
+        "num_classes": 26,
+        "missing_classes": []
+      },
+      "val": {
+        "num_images": 138,
+        "num_groups": 8,
+        "num_classes": 8,
+        "missing_classes": [
+          "A",
+          "B",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "P",
+          "R",
+          "U",
+          "V",
+          "W",
+          "Y",
+          "Z"
+        ]
+      },
+      "test": {
+        "num_images": 606,
+        "num_groups": 19,
+        "num_classes": 19,
+        "missing_classes": [
+          "B",
+          "D",
+          "G",
+          "H",
+          "I",
+          "V",
+          "W"
+        ]
+      }
+    },
+    "infeasible_classes_count": 18,
+    "infeasible_classes": {
+      "A": {
+        "num_groups": 2,
+        "reason": "Only 2 capture groups available; assigned to train and test (val=0).",
+        "splits_covered": [
+          "train",
+          "test"
+        ]
+      },
+      "B": {
+        "num_groups": 1,
+        "reason": "Only 1 capture group available; assigned to train only (val=0, test=0).",
+        "splits_covered": [
+          "train"
+        ]
+      },
+      "D": {
+        "num_groups": 1,
+        "reason": "Only 1 capture group available; assigned to train only (val=0, test=0).",
+        "splits_covered": [
+          "train"
+        ]
+      },
+      "E": {
+        "num_groups": 2,
+        "reason": "Only 2 capture groups available; assigned to train and test (val=0).",
+        "splits_covered": [
+          "train",
+          "test"
+        ]
+      },
+      "F": {
+        "num_groups": 2,
+        "reason": "Only 2 capture groups available; assigned to train and test (val=0).",
+        "splits_covered": [
+          "train",
+          "test"
+        ]
+      },
+      "G": {
+        "num_groups": 1,
+        "reason": "Only 1 capture group available; assigned to train only (val=0, test=0).",
+        "splits_covered": [
+          "train"
+        ]
+      },
+      "H": {
+        "num_groups": 1,
+        "reason": "Only 1 capture group available; assigned to train only (val=0, test=0).",
+        "splits_covered": [
+          "train"
+        ]
+      },
+      "I": {
+        "num_groups": 1,
+        "reason": "Only 1 capture group available; assigned to train only (val=0, test=0).",
+        "splits_covered": [
+          "train"
+        ]
+      },
+      "J": {
+        "num_groups": 2,
+        "reason": "Only 2 capture groups available; assigned to train and test (val=0).",
+        "splits_covered": [
+          "train",
+          "test"
+        ]
+      },
+      "K": {
+        "num_groups": 2,
+        "reason": "Only 2 capture groups available; assigned to train and test (val=0).",
+        "splits_covered": [
+          "train",
+          "test"
+        ]
+      },
+      "L": {
+        "num_groups": 2,
+        "reason": "Only 2 capture groups available; assigned to train and test (val=0).",
+        "splits_covered": [
+          "train",
+          "test"
+        ]
+      },
+      "P": {
+        "num_groups": 2,
+        "reason": "Only 2 capture groups available; assigned to train and test (val=0).",
+        "splits_covered": [
+          "train",
+          "test"
+        ]
+      },
+      "R": {
+        "num_groups": 2,
+        "reason": "Only 2 capture groups available; assigned to train and test (val=0).",
+        "splits_covered": [
+          "train",
+          "test"
+        ]
+      },
+      "U": {
+        "num_groups": 2,
+        "reason": "Only 2 capture groups available; assigned to train and test (val=0).",
+        "splits_covered": [
+          "train",
+          "test"
+        ]
+      },
+      "V": {
+        "num_groups": 1,
+        "reason": "Only 1 capture group available; assigned to train only (val=0, test=0).",
+        "splits_covered": [
+          "train"
+        ]
+      },
+      "W": {
+        "num_groups": 1,
+        "reason": "Only 1 capture group available; assigned to train only (val=0, test=0).",
+        "splits_covered": [
+          "train"
+        ]
+      },
+      "Y": {
+        "num_groups": 2,
+        "reason": "Only 2 capture groups available; assigned to train and test (val=0).",
+        "splits_covered": [
+          "train",
+          "test"
+        ]
+      },
+      "Z": {
+        "num_groups": 2,
+        "reason": "Only 2 capture groups available; assigned to train and test (val=0).",
+        "splits_covered": [
+          "train",
+          "test"
+        ]
+      }
+    },
+    "feasible_all_classes_in_all_splits": false
+  },
+  "protocol_c": {
+    "protocol": "protocol_c_signer_independent",
+    "status": "BLOCKED_INSUFFICIENT_PARTICIPANTS",
+    "verified_participants": [],
+    "reason": "Need >= 3 verified participants for train/val/test signer-independent split; found 0."
+  }
+}

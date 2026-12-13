@@ -1,0 +1,7 @@
+{
+  "manifest_path": "research/protocols/legacy_manifest.csv",
+  "manifest_sha256": "fad59ff86c8ca00cfc1024da96f59db8f8bcec2e89672b055e8feeeac7c32a01",
+  "num_rows": 2849,
+  "num_classes": 26,
+  "landmarks_detected": 14
+}

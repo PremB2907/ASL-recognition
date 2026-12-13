@@ -23,3 +23,4 @@ Using [benchmark_pipeline.py](file:///home/prem/Prem%20Projects/ASL%20recognitio
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | **Blank-Frame Rejection** | 0 / 100 | 0 / 100 | 0.43 ms | 9.53 ms | 0.00 ms | 0.00 ms | 0.02 ms | **10.01 ms** | **99.93 FPS** |
 | **Successful Recognition** | 100 / 100 | 100 / 100 | 0.34 ms | 17.03 ms | 0.86 ms | 7.55 ms | 0.03 ms | **25.96 ms** | **38.53 FPS** |
+

@@ -112,7 +112,8 @@ def test_collection_dashboard_consent_and_progress(tmp_path):
     prog = compute_participant_progress("P999", data_root=tmp_path)
     assert prog["static_completed_classes"] == 0
     assert len(prog["missing_static_classes"]) == 24
-    assert "J" in prog["missing_dynamic_classes"]
+    assert prog["j_remaining"] == 10
+    assert prog["z_remaining"] == 10
 
     client = dash_app.test_client()
     img = np.zeros((100, 100, 3), dtype=np.uint8)

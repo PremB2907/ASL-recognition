@@ -1,0 +1,71 @@
+{
+  "profile": "pilot",
+  "profile_targets": {
+    "name": "Pilot Profile (Prem & Manthan)",
+    "target_participants": 2,
+    "sessions_per_participant": 2,
+    "static_classes": 24,
+    "static_samples_per_letter_per_session": 10,
+    "dynamic_j_per_participant": 10,
+    "dynamic_z_per_participant": 10,
+    "sequence_trials_per_participant": 5,
+    "separate_from_final": true
+  },
+  "data_root": "/home/prem/Prem Projects/ASL recognition/research_data",
+  "counts": {
+    "static_accepted": 0,
+    "dynamic_accepted": 0,
+    "sequences_accepted": 0,
+    "rejected_logged": 0,
+    "participants": 0,
+    "sessions": 0,
+    "static_classes_covered": 0,
+    "missing_static_classes": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "K",
+      "L",
+      "M",
+      "N",
+      "O",
+      "P",
+      "Q",
+      "R",
+      "S",
+      "T",
+      "U",
+      "V",
+      "W",
+      "X",
+      "Y"
+    ],
+    "invalid_images": 0,
+    "missing_landmarks": 0,
+    "exact_duplicates": 0,
+    "dynamic_j_count": 0,
+    "dynamic_z_count": 0,
+    "bad_duration_dynamic": 0
+  },
+  "condition_balance": {
+    "lighting": {},
+    "background": {}
+  },
+  "readiness": {
+    "participant_independent_splitting": false,
+    "session_aware_splitting": false,
+    "static_model_training": false,
+    "visual_geometric_fusion": false,
+    "dynamic_model_training": false,
+    "roi_ablation": false,
+    "temporal_decoder_evaluation": false,
+    "environmental_robustness_evaluation": false
+  },
+  "all_ready": false
+}

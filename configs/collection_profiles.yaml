@@ -1,0 +1,29 @@
+profiles:
+  pilot:
+    name: "Pilot Profile (Prem & Manthan)"
+    target_participants: 2
+    sessions_per_participant: 2
+    static_classes: 24
+    static_samples_per_letter_per_session: 10
+    dynamic_j_per_participant: 10
+    dynamic_z_per_participant: 10
+    sequence_trials_per_participant: 5
+    separate_from_final: true
+
+  full:
+    name: "Full Research Profile"
+    target_participants: 15
+    sessions_per_participant: 3
+    static_classes: 24
+    static_samples_per_letter_per_session: 20
+    dynamic_j_per_participant: 30
+    dynamic_z_per_participant: 30
+    sequence_trials_per_participant: 10
+    separate_from_final: false
+
+balanced_conditions:
+  lighting: [normal, low_light, backlit]
+  background: [plain, indoor_clutter, visually_complex]
+  orientation: [frontal, rotated]
+  distance: [near, medium, far]
+

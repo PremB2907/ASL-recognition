@@ -1,0 +1,34 @@
+{
+  "model_evaluated": "sign_model.h5",
+  "note": "Legacy model parity only; newly trained ASL-Fusion models must be benchmarked separately.",
+  "test_samples": 428,
+  "top1_agreement": 1.0,
+  "max_abs_prob_diff": 0.0144065,
+  "mean_abs_prob_diff": 4.473e-05,
+  "tf_accuracy": 0.96729,
+  "tflite_accuracy": 0.96729,
+  "tf_macro_f1": 0.965284,
+  "tflite_macro_f1": 0.965284,
+  "keras_h5_size_mb": 12.849,
+  "tflite_size_mb": 9.76,
+  "tf_compiled_latency": {
+    "iterations": 100,
+    "mean_ms": 7.588,
+    "median_ms": 7.562,
+    "p90_ms": 7.777,
+    "p95_ms": 7.876,
+    "p99_ms": 8.652,
+    "std_ms": 0.254,
+    "sustained_fps": 131.79
+  },
+  "tflite_xnnpack_cpu_latency": {
+    "iterations": 100,
+    "mean_ms": 11.09,
+    "median_ms": 11.081,
+    "p90_ms": 11.392,
+    "p95_ms": 11.528,
+    "p99_ms": 11.61,
+    "std_ms": 0.247,
+    "sustained_fps": 90.17
+  }
+}

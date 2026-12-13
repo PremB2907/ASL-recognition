@@ -1,6 +1,6 @@
 PYTHON := ./venv/bin/python
 
-.PHONY: setup audit audit-pangram audit-dataset extract-landmarks splits train-baselines train-fusion train-motion ablation robustness sequences benchmark-cpu benchmark-gpu benchmark-pipeline report test serve
+.PHONY: setup audit audit-pangram audit-dataset extract-landmarks splits validate-new-dataset train-baselines train-fusion train-motion ablation robustness sequences benchmark-cpu benchmark-gpu benchmark-pipeline tflite-parity report test serve
 
 setup:
 	bash scripts/setup_environment.sh
@@ -23,6 +23,12 @@ splits:
 	$(PYTHON) dataset/build_capture_groups.py
 	$(PYTHON) dataset/generate_splits.py --seed 42
 	$(PYTHON) dataset/validate_splits.py research/protocols/split_protocol_b_seed42.csv
+
+validate-new-dataset:
+	$(PYTHON) dataset/validate_new_dataset.py --profile pilot
+
+tflite-parity:
+	$(PYTHON) experiments/verify_tflite_parity.py
 
 train-baselines:
 	$(PYTHON) experiments/train_baselines.py --split-csv research/protocols/split_protocol_a_seed42.csv --seeds 42

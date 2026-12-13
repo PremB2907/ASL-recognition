@@ -1,15 +1,14 @@
 # Literature Novelty & Gap Matrix
 
-## 1. Critical Assessment of Proposed Novelty
-- **What is NOT novel:** Combining MediaPipe hand detection, MobileNetV2 transfer learning, and fixed-duration temporal smoothing is an established engineering pipeline and **cannot** be claimed as methodological novelty.
-- **What IS already established in prior work:**
-  - Gated multimodal fusion ($g = \sigma(W[z_1, z_2] + b)$) is established (e.g., Gated Multimodal Units, Arevalo et al., 2017).
-  - Combining RGB crops with 21-point hand landmarks has been explored in gesture recognition literature.
-- **Refined Research Question & Defensible Contribution:**
-  1. **Forensic Reproducibility & Leakage Audit:** Quantifying how naive image-level splitting (18,145 cross-split near-duplicates), baked-in MediaPipe overlays (training–inference distribution shift), and unverified screenshot-table discrepancies (96.08% claimed vs. 94.57% / 5.43% micro-CER audited) distort reported ASL fingerspelling accuracy.
-  2. **Explicit Quality-Conditioned Gating ($g = \sigma(W[z_v, z_g, q])$):** Conditioning multimodal fusion gates on *observable, non-fabricated* input quality indicators $q$ (sharpness, brightness, contrast, visibility, landmark availability, temporal stability, out-of-frame ratio) and evaluating whether gate weights respond meaningfully to controlled degradation.
-  3. **Unified State-Machine Temporal Decoding + Scope Separation:** Separating 24-class static alphabet recognition from 26-class motion-aware fingerspelling (J/Z), and replacing ad-hoc timers with an uncertainty- and release-aware state machine.
+## 1. Critical Assessment of Prior Art
+- **What is NOT novel:**
+  - Combining MediaPipe hand detection, MobileNetV2 transfer learning, and fixed-duration temporal smoothing is an established engineering pipeline.
+  - Multiplicative sigmoid gating ($g = \sigma(W[z_1, z_2] + b)$) is established in Gated Multimodal Units (Arevalo et al., 2017, `10.48550/arXiv.1702.01992`).
+  - RGB + skeleton multimodal fusion is established in heavyweight word-level SLR frameworks such as SAM-SLR (Jiang et al., 2021, `10.48550/arXiv.2103.08833`) and GSR-Fusion (IEEE Access, 2025, `10.1109/ACCESS.2025.3581683`), and MediaPipe + LSTM for ASL alphabets appears in Sundar & Bagyammal (2022, `10.1016/j.procs.2022.12.066`).
+- **What Gap Remains (Defensible Research Hypothesis):**
+  1. Heavyweight RGB+GCN+Transformer architectures (SAM-SLR, GSR-Fusion) target word-level benchmarks and are not designed for real-time edge/webcam fingerspelling with explicit CPU/GPU latency budgets.
+  2. Existing lightweight ASL alphabet pipelines (e.g., MediaPipe + LSTM or MobileNetV2) rarely condition fusion gates on *explicit, observable input quality indicators* $q$ (blur, brightness, contrast, visibility, landmark availability, temporal stability, out-of-frame ratio) or evaluate under leakage-audited, signer-disjoint protocols.
+  3. **Refined Hypothesis:** Conditioning a lightweight visual-geometric gate on observable quality indicators $q$ ($g = \sigma(W[z_v, z_g, q] + b)$), paired with orientation-preserving 154-D geometric features and an uncertainty-aware state-machine temporal decoder, improves robustness under real-world visual/landmark degradation while maintaining real-time throughput (TFLite XNNPACK CPU / TF GPU).
 
 ## 2. Verification Status
-- `PENDING_LITERATURE_VERIFICATION`: External DOI/bibliographic cross-checking against IEEE Xplore / ACM DL / CVF is required before final submission.
-
+- `COMPLETE (10 Verified DOIs)`: All 10 primary references in `verified_references.bib` have verified DOIs/venues.
